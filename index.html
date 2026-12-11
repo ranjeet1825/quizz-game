@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Master - Gaming Arena</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="background-effects">
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <main class="app">
+
+    <!-- HOME SCREEN -->
+    <section id="homeScreen" class="screen">
+      <div class="logo">⚡ QUIZ MASTER</div>
+      <p class="tagline">TEST YOUR KNOWLEDGE</p>
+      <h1>READY TO <span>PLAY?</span></h1>
+      <p class="subtitle">Choose your challenge and become the champion.</p>
+
+      <div class="panel">
+        <label for="playerName">PLAYER NAME</label>
+        <input id="playerName" type="text"
+               placeholder="Enter your name" maxlength="18">
+
+        <label>SELECT CATEGORY</label>
+        <div class="categories">
+          <button class="category active" data-category="gk">🌍<small>GENERAL KNOWLEDGE</small></button>
+          <button class="category" data-category="technology">💻<small>TECHNOLOGY</small></button>
+          <button class="category" data-category="sports">⚽<small>SPORTS</small></button>
+          <button class="category" data-category="movies">🎬<small>MOVIES</small></button>
+        </div>
+
+        <label for="difficulty">SELECT DIFFICULTY</label>
+        <select id="difficulty">
+          <option value="easy">Easy - 20 seconds</option>
+          <option value="medium" selected>Medium - 15 seconds</option>
+          <option value="hard">Hard - 10 seconds</option>
+        </select>
+
+        <button id="startBtn" class="primary-btn">START QUIZ ➜</button>
+      </div>
+
+      <p class="footer">THINK FAST • ANSWER SMART • WIN BIG</p>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="quizScreen" class="screen hidden">
+      <header class="topbar">
+        <button id="homeBtn" class="small-btn">← HOME</button>
+        <div id="categoryTitle">GENERAL KNOWLEDGE</div>
+        <button id="soundBtn" class="small-btn">🔊</button>
+      </header>
+
+      <div class="stats">
+        <div class="stat">
+          <small>PLAYER</small>
+          <strong id="displayName">Player</strong>
+        </div>
+        <div class="stat">
+          <small>SCORE</small>
+          <strong id="score">0</strong>
+        </div>
+        <div class="stat">
+          <small>STREAK 🔥</small>
+          <strong id="streak">0</strong>
+        </div>
+      </div>
+
+      <div class="progress-info">
+        <span id="questionNumber">QUESTION 1 / 10</span>
+        <span id="timer">15s</span>
+      </div>
+
+      <div class="timer-track">
+        <div id="timerBar"></div>
+      </div>
+
+      <div class="panel question-panel">
+        <div class="question-icon" id="questionIcon">🧠</div>
+        <h2 id="questionText">Question will appear here</h2>
+        <div id="options" class="options"></div>
+        <div id="feedback" class="feedback hidden"></div>
+      </div>
+
+      <div class="quiz-bottom">
+        <span>✅ Correct: <strong id="correctCount">0</strong></span>
+        <span>❌ Wrong: <strong id="wrongCount">0</strong></span>
+      </div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="resultScreen" class="screen hidden">
+      <div class="result-icon" id="resultIcon">🏆</div>
+      <p class="tagline">QUIZ COMPLETED</p>
+      <h1 id="resultTitle">WELL DONE!</h1>
+      <p id="resultMessage">Great performance!</p>
+
+      <div class="panel result-panel">
+        <div class="result-row"><span>PLAYER</span><strong id="finalName">Player</strong></div>
+        <div class="result-row"><span>FINAL SCORE</span><strong id="finalScore">0 / 100</strong></div>
+        <div class="result-row"><span>CORRECT ANSWERS</span><strong id="finalCorrect">0 / 10</strong></div>
+        <div class="result-row"><span>WRONG ANSWERS</span><strong id="finalWrong">0</strong></div>
+        <div class="result-row"><span>BEST STREAK</span><strong id="finalStreak">0 🔥</strong></div>
+        <div class="result-row"><span>PERSONAL BEST</span><strong id="personalBest">0</strong></div>
+      </div>
+
+      <button id="playAgainBtn" class="primary-btn">PLAY AGAIN ↻</button>
+      <button id="menuBtn" class="secondary-btn">MAIN MENU</button>
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <div id="confetti"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
